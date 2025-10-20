@@ -23,13 +23,14 @@ import { FormsModule } from '@angular/forms';
 import { ContentEditorComponent } from '../../content/content-editor/content-editor.component';
 import { MatTooltip } from '@angular/material/tooltip';
 import { NgIf, NgFor } from '@angular/common';
+import { ProfileSectionComponent } from '@mdm/shared/profile-section/profile-section.component';
 
 @Component({
     selector: 'mdm-profile-details',
     templateUrl: './profile-details.component.html',
     styleUrls: ['./profile-details.component.scss'],
     standalone: true,
-    imports: [NgIf, NgFor, MatTooltip, ContentEditorComponent, FormsModule, MoreDescriptionComponent]
+  imports: [NgIf, NgFor, MatTooltip, ContentEditorComponent, FormsModule, MoreDescriptionComponent, ProfileSectionComponent]
 })
 export class ProfileDetailsComponent {
   @Input() currentProfileDetails: Profile;

@@ -52,13 +52,14 @@ import { MatTooltip } from '@angular/material/tooltip';
 import { AlertComponent } from '../../shared/alert/alert.component';
 import { FormsModule } from '@angular/forms';
 import { NgIf, NgFor, NgClass } from '@angular/common';
+import { EditProfileSectionComponent } from '@mdm/modals/edit-profile-section/edit-profile-section.component';
 
 @Component({
     selector: 'mdm-edit-profile-modal',
     templateUrl: './edit-profile-modal.component.html',
     styleUrls: ['./edit-profile-modal.component.scss'],
     standalone: true,
-    imports: [MatDialogTitle, NgIf, MatDialogContent, FormsModule, AlertComponent, NgFor, MatTooltip, ContentEditorComponent, MatInput, NgClass, ExtendedModule, MatButton, MatFormField, MatSelect, MatOption, ModelSelectorTreeComponent, MatError, MatDialogActions]
+  imports: [MatDialogTitle, NgIf, MatDialogContent, FormsModule, AlertComponent, NgFor, MatTooltip, ContentEditorComponent, MatInput, NgClass, ExtendedModule, MatButton, MatFormField, MatSelect, MatOption, ModelSelectorTreeComponent, MatError, MatDialogActions, EditProfileSectionComponent]
 })
 export class EditProfileModalComponent implements OnInit {
   profileData: Profile;
@@ -117,7 +118,7 @@ export class EditProfileModalComponent implements OnInit {
           ) {
             field.currentValue = null;
           }
- else {
+          else {
             field.currentValue = JSON.parse(field.currentValue);
           }
         }
@@ -277,6 +278,8 @@ export class EditProfileModalComponent implements OnInit {
   }
 
   private loadDefaultCustomProfile(properties: ApiProperty[]) {
+    console.log(properties);
+    console.log(this.showCanEditPropertyAlertKey);
     this.showCanEditPropertyAlert = JSON.parse(
       this.getContentProperty(properties, this.showCanEditPropertyAlertKey)
     );
